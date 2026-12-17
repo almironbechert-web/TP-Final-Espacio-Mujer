@@ -295,6 +295,13 @@ main {
     margin-bottom: 8px;
 }
 
+.profile-card__subtitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
 .profile-card__text {
     font-size: 0.95rem;
     color: var(--color-text-muted);
@@ -316,28 +323,162 @@ main {
     color: var(--color-text-muted);
 }
 
-.pillars-grid {
+/* Buttons (reusable) */
+.btn {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px 20px;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.btn--secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.btn--secondary:hover {
+    background-color: var(--color-accent-soft);
+    color: var(--color-primary-hover);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+/* Featured treatments */
+.treatments-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
 }
 
-.pillar-card {
+.home-section__footer {
+    text-align: center;
+    margin-top: 28px;
+}
+
+/* Care steps */
+.steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.step {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.pillar-card__title {
-    font-size: 1.1rem;
+.step__number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--color-accent-soft);
     color: var(--color-primary);
-    margin-bottom: 8px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.pillar-card__text {
+.step__title {
+    font-size: 1.05rem;
+}
+
+.step__text {
     font-size: 0.92rem;
     color: var(--color-text-muted);
+}
+
+/* Final CTA */
+.cta-band {
+    background-color: var(--color-accent-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.cta-band__title {
+    font-size: 1.45rem;
+}
+
+.cta-band__text {
+    color: var(--color-text-muted);
+    max-width: 520px;
+}
+
+/* Treatment card */
+.treatment-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.treatment-card__image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.treatment-card__body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1;
+}
+
+.treatment-card__category {
+    background-color: var(--color-accent-soft);
+    color: var(--color-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.treatment-card__title {
+    font-size: 1.1rem;
+    color: var(--color-text);
+}
+
+.treatment-card__text {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+}
+
+.treatment-card__duration {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-top: auto;
 }
 
 /* =========================================
@@ -383,7 +524,8 @@ main {
         gap: 28px;
     }
 
-    .pillars-grid {
+    .treatments-grid,
+    .steps {
         grid-template-columns: repeat(3, 1fr);
     }
 }
