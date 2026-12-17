@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import logoImg from "../assets/logo-espacio-mujer.jpeg";
 
 const Footer = () => {
     const mapsUrl =
@@ -10,7 +11,7 @@ const Footer = () => {
                 <div className="footer__col">
                     <div className="footer__brand">
                         <img
-                            src="https://placehold.co/160x48/f3ece8/7a4950?text=160x48"
+                            src={logoImg}
                             alt="Logo - Espacio Mujer"
                             className="footer__logo"
                         />

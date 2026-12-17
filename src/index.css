@@ -2,14 +2,14 @@
    1. Global Variables and Reset
    ========================================= */
 :root {
-    --color-bg: #faf8f6;
+    --color-bg: #fbf9fc;
     --color-surface: #ffffff;
-    --color-border: #e8e2dd;
-    --color-text: #2b2b2b;
-    --color-text-muted: #5e5a57;
-    --color-primary: #9e6267;
-    --color-primary-hover: #834d52;
-    --color-accent-soft: #f3ece8;
+    --color-border: #e7deec;
+    --color-text: #231f26;
+    --color-text-muted: #5d5566;
+    --color-primary: #941389;
+    --color-primary-hover: #780F6F;
+    --color-accent-soft: #f5e6f0;
     --max-width: 1140px;
     --radius: 8px;
 }
@@ -219,7 +219,132 @@ main {
     border-radius: 4px;
 }
 
-/* Intermediate breakpoint (600px - 899px): keeps top row aligned and centers wrapped items */
+/* =========================================
+   4. Home Page (Base < 768px)
+   ========================================= */
+.home {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+}
+
+.hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.hero__tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.hero__title {
+    font-size: 1.85rem;
+    line-height: 1.25;
+    color: var(--color-text);
+}
+
+.hero__description {
+    font-size: 0.98rem;
+    color: var(--color-text-muted);
+}
+
+.hero__image {
+    width: 100%;
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+
+/* Circular profile block */
+.profile-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+}
+
+.profile-card__avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-accent-soft);
+    flex-shrink: 0;
+}
+
+.profile-card__title {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+}
+
+.profile-card__text {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+.home-section__header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 28px;
+}
+
+.home-section__title {
+    font-size: 1.55rem;
+    margin-bottom: 8px;
+}
+
+.home-section__subtitle {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.pillar-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+.pillar-card__title {
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.pillar-card__text {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+}
+
+/* =========================================
+   5. Responsive Media Queries
+   ========================================= */
+
+/* Intermediate breakpoint (600px - 767px): keeps top row aligned and centers wrapped items */
 @media (min-width: 600px) {
     .navbar__container {
         flex-direction: row;
@@ -229,7 +354,41 @@ main {
     }
 }
 
-/* Desktop layout (>= 900px): all items aligned in a single row */
+/* Tablet and desktop layout (768px - 899px) */
+@media (min-width: 768px) {
+    .footer__container {
+        grid-template-columns: 2fr 1fr 1.5fr;
+        gap: 32px;
+    }
+
+    .footer__bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .hero {
+        grid-template-columns: 1.2fr 1fr;
+        padding: 40px 32px;
+    }
+
+    .hero__title {
+        font-size: 2.3rem;
+    }
+
+    .profile-card {
+        flex-direction: row;
+        text-align: left;
+        padding: 28px 32px;
+        gap: 28px;
+    }
+
+    .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Desktop layout (>= 900px): all navbar items aligned in a single row */
 @media (min-width: 900px) {
     .navbar__container {
         justify-content: space-between;

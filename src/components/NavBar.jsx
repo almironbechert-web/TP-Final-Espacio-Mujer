@@ -1,4 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
+import logoImg from "../assets/logo-espacio-mujer.jpeg";
 
 const NavBar = () => {
     const mapsUrl =
@@ -9,7 +10,7 @@ const NavBar = () => {
             <div className="navbar__container">
                 <Link to="/" className="navbar__brand">
                     <img
-                        src="https://placehold.co/160x48/f3ece8/7a4950?text=160x48"
+                        src={logoImg}
                         alt="Logo - Espacio Mujer"
                         className="navbar__logo"
                     />
