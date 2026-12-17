@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const NavBar = () => {
     const mapsUrl =
@@ -15,22 +15,38 @@ const NavBar = () => {
                     />
                 </Link>
 
-                <nav className="navbar__nav" aria-label="Navegación principal">
+                <nav className="navbar__nav" aria-label="Main navigation">
                     <ul className="navbar__list">
                         <li>
-                            <Link to="/" className="navbar__link">
+                            <NavLink
+                                to="/"
+                                end
+                                className={({ isActive }) =>
+                                    isActive ? "navbar__link active" : "navbar__link"
+                                }
+                            >
                                 Inicio
-                            </Link>
+                            </NavLink>
                         </li>
                         <li>
-                            <Link to="/tratamientos" className="navbar__link">
+                            <NavLink
+                                to="/tratamientos"
+                                className={({ isActive }) =>
+                                    isActive ? "navbar__link active" : "navbar__link"
+                                }
+                            >
                                 Tratamientos
-                            </Link>
+                            </NavLink>
                         </li>
                         <li>
-                            <Link to="/contacto" className="navbar__link">
+                            <NavLink
+                                to="/contacto"
+                                className={({ isActive }) =>
+                                    isActive ? "navbar__link active" : "navbar__link"
+                                }
+                            >
                                 Contacto
-                            </Link>
+                            </NavLink>
                         </li>
                     </ul>
                 </nav>
@@ -41,7 +57,7 @@ const NavBar = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="navbar__location"
-                        title="Ver ubicación en Google Maps"
+                        title="Ver ubiación en Google Maps"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
