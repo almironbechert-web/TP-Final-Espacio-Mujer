@@ -8,7 +8,13 @@ const Footer = () => {
         <footer className="footer">
             <div className="footer__container">
                 <div className="footer__col">
-                    <h3 className="footer__title">Espacio Mujer</h3>
+                    <div className="footer__brand">
+                        <img
+                            src="https://placehold.co/160x48/f3ece8/7a4950?text=160x48"
+                            alt="Logo - Espacio Mujer"
+                            className="footer__logo"
+                        />
+                    </div>
                     <p className="footer__text">
                         Consultorio de ginecología regenerativa y funcional, salud integral
                         femenina y tratamientos con láser CO₂ fraccionado.
@@ -40,11 +46,11 @@ const Footer = () => {
                     <h4 className="footer__subtitle">Consultorio</h4>
                     <p className="footer__text">
                         <a
-                        href={mapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="navbar__location"
-                        title="Ver ubiación en Google Maps"
+                            href={mapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="navbar__location"
+                            title="Ver ubicación en Google Maps"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

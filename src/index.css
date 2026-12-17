@@ -162,12 +162,6 @@ main {
     gap: 24px;
 }
 
-.footer__title {
-    font-size: 1.15rem;
-    color: var(--color-primary);
-    margin-bottom: 8px;
-}
-
 .footer__subtitle {
     font-size: 0.95rem;
     font-weight: 600;
@@ -210,6 +204,19 @@ main {
     font-size: 0.85rem;
     color: var(--color-text-muted);
     text-align: center;
+}
+
+.footer__brand {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.footer__logo {
+    width: 160px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 4px;
 }
 
 /* Intermediate breakpoint (600px - 899px): keeps top row aligned and centers wrapped items */
