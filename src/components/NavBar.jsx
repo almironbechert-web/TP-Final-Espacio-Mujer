@@ -1,5 +1,68 @@
-const NavBar = () => {
-    return <h1>NavBar</h1>
-}
+import { Link } from "react-router-dom";
 
-export { NavBar } 
+const NavBar = () => {
+    const mapsUrl =
+        "https://www.google.com/maps/search/?api=1&query=-38.9785556,-67.8285852";
+
+    return (
+        <header className="navbar">
+            <div className="navbar__container">
+                <Link to="/" className="navbar__brand">
+                    <img
+                        src="https://placehold.co/160x48/f3ece8/7a4950?text=160x48"
+                        alt="Logo - Espacio Mujer"
+                        className="navbar__logo"
+                    />
+                </Link>
+
+                <nav className="navbar__nav" aria-label="Navegación principal">
+                    <ul className="navbar__list">
+                        <li>
+                            <Link to="/" className="navbar__link">
+                                Inicio
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/tratamientos" className="navbar__link">
+                                Tratamientos
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to="/contacto" className="navbar__link">
+                                Contacto
+                            </Link>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div className="navbar__actions">
+                    <a
+                        href={mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="navbar__location"
+                        title="Ver ubicación en Google Maps"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                        </svg>
+                        <span>Juan B. Justo 179, Allen</span>
+                    </a>
+
+                    <Link to="/contacto" className="navbar__cta">
+                        Solicitar consulta
+                    </Link>
+                </div>
+            </div>
+        </header>
+    );
+};
+
+export { NavBar };
