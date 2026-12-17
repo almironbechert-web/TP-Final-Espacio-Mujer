@@ -57,7 +57,7 @@ const NavBar = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="navbar__location"
-                        title="Ver ubiación en Google Maps"
+                        title="Ver ubicación en Google Maps"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"

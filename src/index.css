@@ -50,7 +50,7 @@ main {
 }
 
 /* =========================================
-   2. NavBar (Mobile first -> >= 600px)
+   2. NavBar (Mobile first -> < 600px)
    ========================================= */
 .navbar {
     background-color: var(--color-surface);
@@ -144,7 +144,75 @@ main {
     background-color: var(--color-primary-hover);
 }
 
-/* Intermediate breakpoint: keeps top row aligned and centers wrapped items */
+/* =========================================
+   3. Footer (Base < 600px | >= 768px)
+   ========================================= */
+.footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    margin-top: 48px;
+}
+
+.footer__container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 36px 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.footer__title {
+    font-size: 1.15rem;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.footer__subtitle {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 8px;
+}
+
+.footer__text {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: 6px;
+}
+
+.footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer__link {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    transition: color 0.2s ease;
+}
+
+.footer__link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.footer__bottom {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 16px 20px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+/* Intermediate breakpoint (600px - 899px): keeps top row aligned and centers wrapped items */
 @media (min-width: 600px) {
     .navbar__container {
         flex-direction: row;
@@ -154,7 +222,7 @@ main {
     }
 }
 
-/* Desktop layout: all items aligned in a single row */
+/* Desktop layout (>= 900px): all items aligned in a single row */
 @media (min-width: 900px) {
     .navbar__container {
         justify-content: space-between;
