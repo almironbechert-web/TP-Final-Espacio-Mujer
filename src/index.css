@@ -144,6 +144,20 @@ main {
     background-color: var(--color-primary-hover);
 }
 
+.navbar__logout {
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.navbar__logout:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
 /* =========================================
    3. Footer (Base < 600px | >= 768px)
    ========================================= */
@@ -246,6 +260,19 @@ main {
     text-align: center;
     color: var(--color-text-muted);
     padding: 48px 0;
+}
+
+.page-actions {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.treatment-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
 }
 
 /* =========================================
@@ -386,6 +413,11 @@ main {
 .btn--secondary:hover {
     background-color: var(--color-accent-soft);
     color: var(--color-primary-hover);
+}
+
+.btn--small {
+    padding: 6px 14px;
+    font-size: 0.85rem;
 }
 
 .hero__actions {
@@ -606,6 +638,12 @@ textarea.form-field__input {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+.form-hint {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    text-align: center;
 }
 
 /* Notices */

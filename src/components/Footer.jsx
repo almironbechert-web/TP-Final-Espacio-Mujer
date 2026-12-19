@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 import logoImg from "../assets/logo-espacio-mujer.jpeg";
 
 const Footer = () => {
+    const { user } = useAuth();
     const mapsUrl =
         "https://www.google.com/maps/search/?api=1&query=-38.9785556,-67.8285852";
 
@@ -73,6 +75,11 @@ const Footer = () => {
             <div className="footer__bottom">
                 <p>© 2026 Espacio Mujer. Todos los derechos reservados.</p>
                 <p>Desarrollado por Gabriel Almirón</p>
+                {!user && (
+                    <Link to="/login" className="footer__link">
+                        Acceso administración
+                    </Link>
+                )}
             </div>
         </footer>
     );

@@ -1,7 +1,9 @@
 import { Link, NavLink } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 import logoImg from "../assets/logo-espacio-mujer.jpeg";
 
 const NavBar = () => {
+    const { user, logout } = useAuth();
     const mapsUrl =
         "https://www.google.com/maps/search/?api=1&query=-38.9785556,-67.8285852";
 
@@ -72,6 +74,12 @@ const NavBar = () => {
                         </svg>
                         <span>Juan B. Justo 179, Allen</span>
                     </a>
+
+                    {user && (
+                        <button type="button" className="navbar__logout" onClick={logout}>
+                            Cerrar sesión
+                        </button>
+                    )}
 
                     <Link to="/contacto" className="navbar__cta">
                         Solicitar consulta
