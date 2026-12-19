@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { getTreatments } from "../services/api"
 import { useFetch } from "../hooks/useFetch"
 import { TreatmentCard } from "../components/TreatmentCard"
+import { CtaBand } from "../components/CtaBand"
 
 const CARE_STEPS = [
     {
@@ -128,13 +129,7 @@ const Home = () => {
             </section>
 
             {/* Final CTA */}
-            <section className="cta-band">
-                <h2 className="cta-band__title">¿Querés consultar o agendar un turno?</h2>
-                <p className="cta-band__text">
-                    La atención es con turno previo. Escribinos y coordinamos.
-                </p>
-                <Link to="/contacto" className="btn">Solicitar consulta</Link>
-            </section>
+            <CtaBand />
         </div>
     );
 };

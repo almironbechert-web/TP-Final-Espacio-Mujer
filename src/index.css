@@ -467,6 +467,10 @@ main {
     max-width: 520px;
 }
 
+.page-cta {
+    margin-top: 48px;
+}
+
 /* Treatment card */
 .treatment-card {
     background-color: var(--color-surface);
@@ -602,6 +606,35 @@ textarea.form-field__input {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+/* Notices */
+.notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto 24px;
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+}
+
+.notice--success {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #b7dfb9;
+}
+
+.notice__close {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
 }
 
 /* =========================================

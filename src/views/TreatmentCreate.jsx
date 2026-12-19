@@ -14,7 +14,9 @@ const TreatmentCreate = () => {
 
         try {
             await createTreatment(data)
-            navigate("/tratamientos")
+            navigate("/tratamientos", {
+                state: { notice: "Tratamiento añadido exitosamente." },
+            })
         } catch {
             setError("No pudimos guardar el tratamiento. Intentá de nuevo.")
             setSubmitting(false)
