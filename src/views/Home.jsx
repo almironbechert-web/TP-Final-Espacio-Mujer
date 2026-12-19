@@ -1,39 +1,7 @@
 import { Link } from "react-router-dom"
+import { getTreatments } from "../services/api"
+import { useFetch } from "../hooks/useFetch"
 import { TreatmentCard } from "../components/TreatmentCard"
-
-// Temporary data: later it will come from the API (treatments with featured: true)
-const FEATURED_TREATMENTS = [
-    {
-        id: "1",
-        name: "Láser CO₂ fraccionado",
-        category: "dermatology",
-        description:
-            "Tratamiento con láser orientado a mejorar la textura de la piel y la apariencia de cicatrices y estrías, según evaluación previa.",
-        duration: 45,
-        image: "https://placehold.co/600x400/f7eaf2/6a1b9a?text=Laser+CO2",
-        featured: true,
-    },
-    {
-        id: "2",
-        name: "Salud íntima y regenerativa",
-        category: "gynecology",
-        description:
-            "Evaluación y acompañamiento en molestias como sequedad vaginal o síntomas asociados a la menopausia, siempre según indicación médica.",
-        duration: 30,
-        image: "https://placehold.co/600x400/f7eaf2/6a1b9a?text=Salud+intima",
-        featured: true,
-    },
-    {
-        id: "3",
-        name: "Remoción de lesiones benignas",
-        category: "aesthetic-surgery",
-        description:
-            "Eliminación de verrugas, lunares y otras lesiones cutáneas benignas, previa valoración médica.",
-        duration: 30,
-        image: "https://placehold.co/600x400/f7eaf2/6a1b9a?text=Lesiones+benignas",
-        featured: true,
-    },
-]
 
 const CARE_STEPS = [
     {
@@ -54,6 +22,10 @@ const CARE_STEPS = [
 ]
 
 const Home = () => {
+    const { data: treatments, loading, error } = useFetch(getTreatments)
+    const featuredTreatments = (treatments ?? []).filter(
+        (treatment) => treatment.featured === true
+    )
     return (
         <div className="home">
             {/* Hero Section */}
@@ -111,11 +83,21 @@ const Home = () => {
                     </p>
                 </div>
 
-                <div className="treatments-grid">
-                    {FEATURED_TREATMENTS.map((treatment) => (
-                        <TreatmentCard key={treatment.id} treatment={treatment} />
-                    ))}
-                </div>
+                {loading && <p className="page-message">Cargando tratamientos...</p>}
+
+                {error && (
+                    <p className="page-message">
+                        No pudimos cargar los tratamientos en este momento.
+                    </p>
+                )}
+
+                {!loading && !error && featuredTreatments.length > 0 && (
+                    <div className="treatments-grid">
+                        {featuredTreatments.map((treatment) => (
+                            <TreatmentCard key={treatment.id} treatment={treatment} />
+                        ))}
+                    </div>
+                )}
 
                 <div className="home-section__footer">
                     <Link to="/tratamientos" className="btn btn--secondary">
