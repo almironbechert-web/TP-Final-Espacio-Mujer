@@ -5,6 +5,9 @@ import { Treatments } from "../views/Treatments"
 import { NavBar } from '../components/NavBar'
 import { Footer } from "../components/Footer"
 import { TreatmentCreate } from "../views/TreatmentCreate"
+import { Login } from "../views/Login"
+import { ProtectedRoute } from "../components/ProtectedRoute"
+import { TreatmentEdit } from "../views/TreatmentEdit"
 
 const RouterApp = () => {
     return <>
@@ -14,8 +17,15 @@ const RouterApp = () => {
            <Routes>
                 <Route path="/" element={<Home />}/>
                 <Route path="/tratamientos" element={<Treatments />}/>
-                <Route path="/admin/tratamientos/nuevo" element={<TreatmentCreate />} />
                 <Route path="/contacto" element={<Contact />}/>
+
+                <Route path="/login" element={<Login />} />
+
+                <Route element={<ProtectedRoute />}>
+                    <Route path="/admin/tratamientos/nuevo" element={<TreatmentCreate />} />
+                    <Route path="/admin/tratamientos/:id/editar" element={<TreatmentEdit />} />
+                </Route>
+
             </Routes>
             <Footer />
         </BrowserRouter>

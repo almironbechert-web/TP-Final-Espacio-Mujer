@@ -7,7 +7,7 @@ const CATEGORY_LABELS = {
     consultation: "Consulta",
 }
 
-const TreatmentCard = ({ treatment }) => {
+const TreatmentCard = ({ treatment, children }) => {
     const { name, category, description, duration, image } = treatment
     const [failedSrc, setFailedSrc] = useState(null)
 
@@ -42,10 +42,7 @@ const TreatmentCard = ({ treatment }) => {
                 <p className="treatment-card__duration">
                     Duración aproximada: {duration} min
                 </p>
-                {/* Uncomment when the TreatmentDetail route exists:
-                <Link to={`/tratamientos/${treatment.id}`} className="btn btn--secondary">
-                    Ver más
-                </Link> */}
+                {children && <div className="treatment-card__actions">{children}</div>}
             </div>
         </article>
     )
