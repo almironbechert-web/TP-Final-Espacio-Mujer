@@ -220,7 +220,35 @@ main {
 }
 
 /* =========================================
-   4. Home Page (Base < 768px)
+   4. Page header (reusable in every view)
+   ========================================= */
+
+.page-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 32px;
+}
+
+.page-header__title {
+    font-size: 1.85rem;
+    line-height: 1.25;
+    margin-bottom: 8px;
+}
+
+.page-header__subtitle {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+/* Loading, error and empty states */
+.page-message {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: 48px 0;
+}
+
+/* =========================================
+   5. Home Page (Base < 768px)
    ========================================= */
 .home {
     display: flex;
@@ -447,6 +475,19 @@ main {
     object-fit: cover;
 }
 
+.treatment-card__image-fallback {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background-color: var(--color-accent-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+    text-align: center;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .treatment-card__body {
     padding: 20px;
     display: flex;
@@ -482,7 +523,7 @@ main {
 }
 
 /* =========================================
-   5. Responsive Media Queries
+   6. Responsive Media Queries
    ========================================= */
 
 /* Intermediate breakpoint (600px - 767px): keeps top row aligned and centers wrapped items */
@@ -527,6 +568,10 @@ main {
     .treatments-grid,
     .steps {
         grid-template-columns: repeat(3, 1fr);
+    }
+
+    .page-header__title {
+        font-size: 2.3rem;
     }
 }
 

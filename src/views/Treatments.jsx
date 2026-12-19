@@ -14,14 +14,21 @@ const Treatments = () => {
             .finally(() => setLoading(false))
     }, [])
 
-    if (loading) return <p>Cargando tratamientos...</p>
-    if (error) return <p>{error}</p>
+    if (loading) return <p className="page-message">Cargando tratamientos...</p>
+    if (error) return <p className="page-message">{error}</p>
 
     return (
         <section>
-            <h1>Tratamientos</h1>
+            <header className="page-header">
+                <h1 className="page-header__title">Tratamientos</h1>
+                <p className="page-header__subtitle">
+                    Conocé los tratamientos que ofrecemos en Espacio Mujer. Cada uno se
+                    indica después de una evaluación médica.
+                </p>
+            </header>
+
             {treatments.length === 0 ? (
-                <p>Todavía no hay tratamientos cargados.</p>
+                <p className="page-message">Todavía no hay tratamientos cargados.</p>
             ) : (
                 <div className="treatments-grid">
                     {treatments.map((treatment) => (
