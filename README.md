@@ -39,7 +39,6 @@ Requires Node.js and npm.
 git clone https://github.com/almironbechert-web/TP-Final-Espacio-Mujer
 cd <project-folder>
 npm install
-npm install react-router-dom
 npm run dev
 ```
 
