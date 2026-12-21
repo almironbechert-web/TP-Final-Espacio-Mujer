@@ -25,7 +25,7 @@ const useFetch = (fetcher) => {
         }
     }, [fetcher])
 
-    return { data, loading, error }
+    return { data, setData, loading, error }
 }
 
 export { useFetch }
