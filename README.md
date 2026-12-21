@@ -10,8 +10,8 @@ The site content is in Spanish (patients in Argentina); the code is in English.
 
 To create, edit and delete treatments, go to `/login` (or the "Acceso administración" link in the footer):
 
-- User: `<user>`
-- Password: `<password>`
+- User: `admin`
+- Password: `admin`
 
 ## Features
 
@@ -36,9 +36,10 @@ To create, edit and delete treatments, go to `/login` (or the "Acceso administra
 Requires Node.js and npm.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/almironbechert-web/TP-Final-Espacio-Mujer
 cd <project-folder>
 npm install
+npm install react-router-dom
 npm run dev
 ```
 

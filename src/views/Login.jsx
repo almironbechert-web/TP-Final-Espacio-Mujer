@@ -59,12 +59,6 @@ const Login = () => {
                 <div className="form__actions">
                     <button type="submit" className="btn">Ingresar</button>
                 </div>
-
-                {/* Demo only: remove before a real deployment */}
-                <p className="form-hint">
-                    Demo: usuario <strong>{import.meta.env.VITE_ADMIN_USER}</strong>,
-                    contraseña <strong>{import.meta.env.VITE_ADMIN_PASSWORD}</strong>
-                </p>
             </form>
         </section>
     )
