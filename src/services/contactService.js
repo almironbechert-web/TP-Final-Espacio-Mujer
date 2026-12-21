@@ -1,6 +1,6 @@
 const WEB3FORMS_URL = "https://api.web3forms.com/submit"
 
-const sendContactMessage = async ({ name, email, message }) => {
+const sendContactMessage = async ({ name, email, phone, message }) => {
     const response = await fetch(WEB3FORMS_URL, {
         method: "POST",
         headers: {
@@ -13,6 +13,7 @@ const sendContactMessage = async ({ name, email, message }) => {
             from_name: "Espacio Mujer (web)",
             name,
             email,
+            phone,
             message,
         }),
     })

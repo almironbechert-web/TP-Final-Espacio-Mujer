@@ -1,8 +1,13 @@
 import { useState } from "react"
 import { sendContactMessage } from "../services/contactService"
 import { Notice } from "../components/Notice"
+import {
+    CLINIC_PHONE_DISPLAY,
+    CLINIC_PHONE_TEL,
+    CLINIC_WHATSAPP_URL,
+} from "../config/clinic"
 
-const EMPTY_FORM = { name: "", email: "", message: "" }
+const EMPTY_FORM = { name: "", email: "", phone: "", message: "" }
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const validate = (values) => {
@@ -12,6 +17,11 @@ const validate = (values) => {
     }
     if (!EMAIL_PATTERN.test(values.email.trim())) {
         errors.email = "Ingresá un correo electrónico válido."
+    }
+    // Ignore spaces, dashes and parentheses: only count the digits
+    const phoneDigits = values.phone.replace(/\D/g, "")
+    if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+        errors.phone = "Ingresá un teléfono válido, con código de área (por ejemplo 298 1234567)."
     }
     if (values.message.trim().length < 10) {
         errors.message = "El mensaje debe tener al menos 10 caracteres."
@@ -44,6 +54,7 @@ const Contact = () => {
             await sendContactMessage({
                 name: values.name.trim(),
                 email: values.email.trim(),
+                phone: values.phone.trim(),
                 message: values.message.trim(),
             })
             setValues(EMPTY_FORM)
@@ -68,7 +79,8 @@ const Contact = () => {
 
             {status === "success" && (
                 <Notice onClose={() => setStatus("idle")}>
-                    ¡Mensaje enviado! Te vamos a responder a la brevedad.
+                    ¡Mensaje enviado! Te vamos a responder a la brevedad al correo y
+                    teléfono que ingresaste.
                 </Notice>
             )}
 
@@ -112,6 +124,24 @@ const Contact = () => {
                 </div>
 
                 <div className="form-field">
+                    <label className="form-field__label" htmlFor="contact-phone">
+                        Teléfono (con código de área)
+                    </label>
+                    <input
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="298 1234567"
+                        className={inputClass("phone")}
+                        value={values.phone}
+                        onChange={handleChange}
+                        aria-invalid={Boolean(errors.phone)}
+                    />
+                    {errors.phone && <span className="form-field__error">{errors.phone}</span>}
+                </div>
+
+                <div className="form-field">
                     <label className="form-field__label" htmlFor="contact-message">Mensaje</label>
                     <textarea
                         id="contact-message"
@@ -126,12 +156,36 @@ const Contact = () => {
                     )}
                 </div>
 
+                <p className="form-hint">
+                    Usamos tus datos únicamente para responder tu consulta.
+                </p>
+
                 <div className="form__actions">
                     <button type="submit" className="btn" disabled={sending}>
                         {sending ? "Enviando..." : "Enviar mensaje"}
                     </button>
                 </div>
             </form>
+
+            <aside className="contact-info">
+                <h2 className="contact-info__title">
+                    También podés comunicarte directamente
+                </h2>
+                <p className="contact-info__text">
+                    Teléfono:{" "}
+                    <a href={`tel:${CLINIC_PHONE_TEL}`} className="contact-info__link">
+                        {CLINIC_PHONE_DISPLAY}
+                    </a>
+                </p>
+                <a
+                    href={CLINIC_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--whatsapp"
+                >
+                    Escribinos por WhatsApp
+                </a>
+            </aside>
         </section>
     )
 }

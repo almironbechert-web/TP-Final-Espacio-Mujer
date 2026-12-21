@@ -8,6 +8,7 @@ import { TreatmentCreate } from "../views/TreatmentCreate"
 import { Login } from "../views/Login"
 import { ProtectedRoute } from "../components/ProtectedRoute"
 import { TreatmentEdit } from "../views/TreatmentEdit"
+import { NotFound } from "../views/NotFound"
 
 const RouterApp = () => {
     return <>
@@ -25,6 +26,8 @@ const RouterApp = () => {
                     <Route path="/admin/tratamientos/nuevo" element={<TreatmentCreate />} />
                     <Route path="/admin/tratamientos/:id/editar" element={<TreatmentEdit />} />
                 </Route>
+
+                <Route path="*" element={<NotFound />} />
 
             </Routes>
             <Footer />
