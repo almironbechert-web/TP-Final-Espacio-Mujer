@@ -2,7 +2,7 @@
 
 Website for **Espacio Mujer**, a gynecology clinic focused on regenerative and functional medicine and fractional CO₂ laser treatments. Final project for the Full Stack Web Development diploma.
 
-**Live demo: [https://your-project.vercel.app](https://your-project.vercel.app)**
+**Live demo: [https://espacio-mujer.vercel.app/](https://espacio-mujer.vercel.app/)**
 
 The site content is in Spanish (patients in Argentina); the code is in English.
 
