@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Láser CO₂ fraccionado",
+    "category": "dermatology",
+    "description": "Tratamiento con láser orientado a mejorar la textura de la piel y la apariencia de cicatrices y estrías, según evaluación previa.",
+    "duration": 45,
+    "image": "https://loremflickr.com/2860/2940?lock=101",
+    "featured": true,
+    "id": "1"
+  },
+  {
+    "name": "Salud íntima y regenerativa",
+    "category": "gynecology",
+    "description": "Evaluación y acompañamiento en molestias como sequedad vaginal o síntomas asociados a la menopausia, siempre según indicación médica.",
+    "duration": 30,
+    "image": "https://loremflickr.com/2860/2940?lock=102",
+    "featured": true,
+    "id": "2"
+  },
+  {
+    "name": "Remoción de lesiones benignas",
+    "category": "aesthetic-surgery",
+    "description": "Eliminación de verrugas, lunares y otras lesiones cutáneas benignas, previa valoración médica.",
+    "duration": 30,
+    "image": "https://loremflickr.com/2860/2940?lock=103",
+    "featured": true,
+    "id": "3"
+  }
+]
